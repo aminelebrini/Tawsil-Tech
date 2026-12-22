@@ -14,7 +14,7 @@ Une interface web pour piloter les colis, les équipes de livraison et le suivi 
 
 <br />
 
-[Fonctionnalités](#fonctionnalités) · [Architecture](#architecture) · [Démarrage](#démarrage) · [Configuration](#configuration)
+[Fonctionnalités](#fonctionnalités) · [Chatbot LLM](#chatbot-llm) · [Architecture](#architecture) · [Démarrage](#démarrage) · [Configuration](#configuration)
 
 </div>
 
@@ -33,6 +33,22 @@ TawsilTech est le frontend d'une application de gestion de livraison. Il propose
 | **Livreur** | Accéder à son espace et consulter les colis qui lui sont attribués. |
 | **Suivi** | Rechercher et consulter le suivi d'un colis. |
 | **Accès sécurisé** | Connexion, création de compte et accès aux pages selon le rôle de l'utilisateur. |
+
+## Chatbot LLM
+
+Le backend propose un endpoint `POST /chatbot/` qui transmet un message à un modèle configuré auprès d'un fournisseur compatible avec l'API OpenAI Chat Completions. L'accès à cette route nécessite un jeton Bearer valide, obtenu via `POST /auth/login`.
+
+```http
+POST /chatbot/
+Authorization: Bearer <access_token>
+Content-Type: application/json
+
+{
+  "message": "Comment suivre mon colis ?"
+}
+```
+
+Le backend renvoie la réponse du modèle au format `{"reply": "..."}`. Les conversations sont indépendantes : leur historique n'est pas conservé ni transmis. La connexion à un modèle se configure **côté backend** avec `LLM_API_URL`, `LLM_API_KEY` et `LLM_MODEL` (et éventuellement `LLM_TIMEOUT_SECONDS`). Ne placez jamais la clé API dans la configuration du frontend. Consultez le [README du backend](https://github.com/aminelebrini/TwsilTech-AI-Backend#chatbot-llm) pour les détails de configuration.
 
 ## Architecture
 
