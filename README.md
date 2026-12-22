@@ -1,75 +1,91 @@
-# React + TypeScript + Vite
+<div align="center">
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+# TawsilTech
 
-Currently, two official plugins are available:
+### La gestion des livraisons, de l'expédition au suivi.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Une interface web pour piloter les colis, les équipes de livraison et le suivi des destinataires depuis un seul endroit.
 
-## React Compiler
+<br />
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+[![React](https://img.shields.io/badge/React-19-149eca?logo=react&logoColor=white)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-6-3178c6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Vite](https://img.shields.io/badge/Vite-8-646cff?logo=vite&logoColor=white)](https://vite.dev/)
 
-## Expanding the ESLint configuration
+<br />
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+[Fonctionnalités](#fonctionnalités) · [Architecture](#architecture) · [Démarrage](#démarrage) · [Configuration](#configuration)
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+</div>
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+---
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Présentation
 
+TawsilTech est le frontend d'une application de gestion de livraison. Il propose des espaces adaptés aux différents utilisateurs et communique avec une API backend configurée selon l'environnement.
+
+## Fonctionnalités
+
+| Espace | Ce qu'il permet de faire |
+| --- | --- |
+| **Administration** | Consulter le tableau de bord et gérer les colis, les zones, les livreurs et les destinataires. |
+| **Client** | Accéder à son espace et consulter ses colis. |
+| **Livreur** | Accéder à son espace et consulter les colis qui lui sont attribués. |
+| **Suivi** | Rechercher et consulter le suivi d'un colis. |
+| **Accès sécurisé** | Connexion, création de compte et accès aux pages selon le rôle de l'utilisateur. |
+
+## Architecture
+
+Le projet est organisé en deux parties complémentaires :
+
+| Partie | Responsabilité | Dépôt |
+| --- | --- | --- |
+| **Frontend** | Interface web React : navigation, espaces utilisateur et appels à l'API. | Ce dépôt |
+| **Backend** | API et services côté serveur. | [TwsilTech-AI-Backend](https://github.com/aminelebrini/TwsilTech-AI-Backend) |
+
+Le frontend utilise `VITE_API_URL` comme adresse de l'API. Si cette variable n'est pas définie, il tente de joindre `http://localhost:8000`. Pour installer et lancer le serveur, consultez les instructions du [dépôt backend](https://github.com/aminelebrini/TwsilTech-AI-Backend).
+
+## Démarrage
+
+### Prérequis
+
+- Node.js et npm
+- Le backend lancé séparément si vous souhaitez utiliser les fonctionnalités connectées à l'API
+
+### Installation et lancement
+
+```bash
+git clone https://github.com/aminelebrini/Tawsil-Tech.git
+cd Tawsil-Tech
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+Vite affiche l'adresse locale à ouvrir dans le navigateur après le démarrage.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Configuration
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+À la racine du projet, créez un fichier `.env` si votre API n'utilise pas l'adresse locale par défaut :
 
+```env
+VITE_API_URL=http://localhost:8000
 ```
+
+Remplacez cette valeur par l'URL de votre API. Les variables préfixées par `VITE_` sont exposées au frontend : n'y placez pas de secrets.
+
+## Scripts disponibles
+
+| Commande | Description |
+| --- | --- |
+| `npm run dev` | Lance le serveur de développement Vite. |
+| `npm run build` | Vérifie les types TypeScript puis génère le build de production. |
+| `npm run preview` | Sert localement le build de production. |
+| `npm run lint` | Lance ESLint. |
+
+## Technologies
+
+- **React 19** et **TypeScript**
+- **Vite** pour le développement et le build
+- **React Router** pour la navigation
+- **Axios** pour les requêtes vers l'API
+- **Lucide React** pour les icônes
